@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EnSolFa · Baixa l'app</title>
+<style>
+  :root { --groc:#ECB13B; --blau:#24324F; --fons:#1C1F24; --targeta:#272B32; --text:#ECEEF1; --gris:#A4AAB4; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--fons); color:var(--text); }
+  header { background:var(--groc); color:var(--blau); text-align:center; padding:14px; font-size:20px; font-weight:600; }
+  main { max-width:520px; margin:0 auto; padding:20px 16px 40px; }
+  .logo { background:#F9FAF5; border-radius:22px; padding:16px; text-align:center; }
+  .logo img { max-height:130px; }
+  .card { background:var(--targeta); border:1px solid #363B44; border-radius:18px; padding:18px; margin-top:16px; }
+  h2 { margin:0 0 8px; font-size:18px; color:var(--groc); }
+  a.boto, button { display:block; width:100%; text-align:center; background:var(--groc); color:var(--blau); font-weight:700;
+    font-size:18px; padding:14px; border-radius:14px; text-decoration:none; border:0; margin-top:10px; cursor:pointer; }
+  button.sec { background:transparent; color:var(--groc); border:1px solid var(--groc); font-size:16px; }
+  ol { padding-left:20px; line-height:1.5; } .petit { color:var(--gris); font-size:13px; }
+  #invitacio { display:none; }
+</style>
+</head>
+<body>
+<header>EnSolFa</header>
+<main>
+  <div class="logo"><img src="logo.png" alt="EnSolFa · Gestió musical integral"></div>
+
+  <div class="card" id="invitacio">
+    <h2>T'han convidat a un grup</h2>
+    <ol>
+      <li>Si encara no tens l'app, baixa-la amb el botó de sota i instal·la-la.</li>
+      <li>Obre EnSolFa › ⋮ › <b>Uneix-te a un grup</b>.</li>
+      <li>Tria <b>Escaneja el codi QR de la invitació</b> i torna a escanejar el QR, o bé <b>Enganxa el codi de la invitació</b>.</li>
+      <li>Amb un iPad o un iPhone, obre la versió web (botó de sota) i fes-hi el mateix des de ⋮ › Uneix-te a un grup.</li>
+    </ol>
+    <button class="sec" id="copia">Copia el codi d'invitació</button>
+  </div>
+
+  <div class="card" id="ios">
+    <h2>Tens un iPad o un iPhone?</h2>
+    <p>Fes servir la versió web: s'obre amb Safari i es desa a la pantalla d'inici com una app.</p>
+    <a class="boto" id="web" href="web/">Obre EnSolFa web</a>
+  </div>
+
+  <div class="card">
+    <h2>Baixa l'app (Android)</h2>
+    <a class="boto" href="Ensolfa.apk" download>⬇ Baixa EnSolFa</a>
+    <p class="petit" id="versio"></p>
+    <p class="petit" id="empremta" style="word-break:break-all"></p>
+    <ol>
+      <li>Obre el fitxer <b>Ensolfa.apk</b> que s'ha baixat (a les notificacions o a Baixades).</li>
+      <li>Si el mòbil ho demana, permet instal·lar apps d'aquesta font (el navegador).</li>
+      <li>Toca <b>Instal·la</b>. Les versions noves s'instal·len per sobre sense perdre res.</li>
+    </ol>
+  </div>
+  <p class="petit" style="text-align:center"><a href="ajuda.html" style="color:var(--gris)">Ajuda d'EnSolFa</a></p>
+</main>
+<script>
+  var codi = decodeURIComponent(location.hash.slice(1));
+  // El codi es queda en aquest navegador: no s'envia enlloc (va darrere del «#»).
+  if (/^ENSOLFA[-\s]?[A-Z2-9]{4}/i.test(codi) || codi.indexOf("ENSOLFA2:") === 0 || codi.indexOf("ENSOLFA1:") === 0) {
+    document.getElementById("invitacio").style.display = "block";
+    document.getElementById("copia").onclick = function () {
+      navigator.clipboard.writeText(codi).then(function () { this.textContent = "Codi copiat ✓"; }.bind(this));
+    };
+  }
+  // iPad/iPhone: la versió web, primer de tot. El codi passa a la versió web darrere del «#».
+  var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (ios) {
+    var targeta = document.getElementById("ios");
+    targeta.parentNode.insertBefore(targeta, document.getElementById("invitacio"));
+    if (codi) document.getElementById("web").href = "web/#" + encodeURIComponent(codi);
+  }
+  fetch("versio.json").then(function (r) { return r.json(); }).then(function (v) {
+    document.getElementById("versio").textContent = "Versió " + v.versionName + " · compilació " + v.versionCode;
+    if (v.sha256) document.getElementById("empremta").textContent = "Empremta SHA-256 de l'APK: " + v.sha256;
+  }).catch(function () {});
+</script>
+</body>
+</html>

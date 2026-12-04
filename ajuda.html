@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EnSolFa · Ajuda</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; color: #222; background: #fafafa; line-height: 1.5; }
+  header { background: #fff; text-align: center; padding: 20px 16px 8px; border-bottom: 1px solid #eee; }
+  header img { width: 120px; height: auto; }
+  main { max-width: 720px; margin: 0 auto; padding: 8px 18px 40px; }
+  h1 { font-size: 1.5rem; margin: 8px 0 0; }
+  h2 { font-size: 1.15rem; margin-top: 28px; color: #b23a3a; }
+  nav a { display: inline-block; margin: 4px 8px 4px 0; }
+  code, kbd { background: #eee; padding: 1px 5px; border-radius: 4px; }
+  .nota { background: #fff7e0; border-left: 4px solid #e0b000; padding: 8px 12px; }
+  figure { margin: 16px auto; text-align: center; }
+  figure img { max-width: 300px; width: 80%; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
+  figcaption { font-size: .85rem; color: #666; margin-top: 6px; }
+  footer { text-align: center; color: #888; font-size: .85rem; padding: 20px; }
+</style>
+</head>
+<body>
+<header>
+  <img alt="Logo d'EnSolFa" src="data:image/png;base64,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">
+  <h1>Ajuda d'EnSolFa</h1>
+  <p>Lector de partitures per a grups de músics · <a href="./">Baixa l'app</a></p>
+</header>
+<main>
+<nav>
+  <a href="#que-es">Què és</a> · <a href="#instal">Instal·lar</a> · <a href="#ipad">iPad i iPhone</a> · <a href="#pantalles">Pantalles</a> · <a href="#grup">Crear un grup</a> ·
+  <a href="#unir">Unir-se</a> · <a href="#components">Components i gestió</a> · <a href="#repertori">Repertori i temes</a> ·
+  <a href="#llistes">Llistes</a> · <a href="#lector">Lector</a> · <a href="#ajustos">Ajustos</a> · <a href="#ia">IA</a> · <a href="#sync">Sincronització</a> · <a href="#estructura">On es guarda la informació</a> ·
+  <a href="#proves">Proves</a> · <a href="#problemes">Problemes</a>
+</nav>
+
+<h2 id="que-es">Què és EnSolFa</h2>
+<p>EnSolFa és una app d'Android per tenir les partitures del grup al mòbil. Les partitures són al Dropbox de l'administrador i cada músic hi accedeix a través del <b>servidor EnSolFa</b>, amb una invitació pròpia: ningú no necessita compte de Dropbox. Cada peça és un <b>tema</b> amb:</p>
+<ul>
+  <li>La <b>partitura general</b> i les <b>particel·les</b> de cada instrument, amb totes les seves versions (una és la <b>bona</b>).</li>
+  <li><b>Àudios</b> lligats a tot el tema, a una partitura o a una versió concreta.</li>
+  <li>La <b>Info</b> (títol, compositor, arranjador, gènere, tonalitat, tempo, durada, veus i notes) i les <b>anotacions del director</b>.</li>
+  <li>El <b>Diari</b> de bolos i assajos.</li>
+</ul>
+<p>Funciona sense cobertura: tot el que s'ha sincronitzat queda desat al mòbil.</p>
+
+<h2 id="instal">Instal·lar l'app</h2>
+<ol>
+  <li>Obre <a href="./">la pàgina de descàrrega</a> des del mòbil, o escaneja el codi QR que t'hagi passat l'administrador.</li>
+  <li>Toca <b>⬇ Baixa EnSolFa</b>, obre el fitxer baixat i toca <b>Instal·la</b> (o <b>Actualitza</b>). Si el mòbil ho demana, permet instal·lar des d'aquesta font.</li>
+  <li>La primera vegada, l'app et demana el nom d'usuari, una contrasenya, el correu i les dades de contacte.</li>
+</ol>
+<p>Per actualitzar, fes el mateix: la versió nova s'instal·la a sobre i no perds res.</p>
+
+<h2 id="ipad">iPad i iPhone (versió web)</h2>
+<p>A l'iPad i a l'iPhone, EnSolFa funciona com a pàgina web que es desa a la pantalla d'inici i s'obre com una app: <a href="web/">estevegrau.github.io/ensolfa-app/web/</a>. Funciona amb el servidor EnSolFa, igual que l'app Android.</p>
+<ol>
+  <li>Obre l'enllaç amb <b>Safari</b>.</li>
+  <li>Toca el botó <b>Comparteix</b> (el quadrat amb la fletxa ⬆︎) i tria <b>Afegeix a la pantalla d'inici</b>.</li>
+  <li>Obre EnSolFa des de la icona nova. <b>Fes-ho abans d'unir-te al grup</b>: el que facis a Safari no passa a la icona.</li>
+  <li>Toca <b>Uneix-te a un grup</b> i enganxa la invitació (<code>ENSOLFA-XXXX-XXXX-XXXX</code>). Si tens el QR, escaneja'l amb la càmera: s'obrirà la web amb el codi.</li>
+</ol>
+<p>Què pots fer-hi: veure els components (toca'n un per contactar-hi) i el repertori; obrir la fitxa del tema amb les pestanyes Partitures, Info i Diari; obrir la versió bona (*) o desplegar les versions amb ▾; escoltar els àudios (🔊, també des del visor); triar particel·les (☆, només en aquest aparell); fer servir les llistes del grup amb les notes 📒 i fer-ne de privades; i tocar sense cobertura les partitures que ja has obert (o totes, si a Ajustos marques que es baixin totes).</p>
+<p>Al lector, toca a la dreta o a l'esquerra (o llisca) per passar pàgina. Un pedal Bluetooth que enviï fletxes o AvPàg també funciona. Toca al mig per veure la barra: hi ha el botó per veure <b>dues pàgines</b> amb l'iPad apaïsat i, en una llista, els botons per anar al tema anterior o següent.</p>
+<p>Com a l'Android, per defecte les partitures i els àudios es baixen quan els obres. A Ajustos pots marcar «Baixa totes les partitures i els àudios en sincronitzar» per tocar sense connexió.</p>
+<p>Límits: crear el grup i convidar també es pot fer des de la web; assignar veus, pujar partitures i àudios i donar de baixa es fa des de l'app Android. Si esborres la icona, es perden les partitures baixades i cal una invitació nova.</p>
+
+<h2 id="pantalles">Pantalles i menús</h2>
+<p>Totes les pantalles tenen la barra groga a dalt. A l'esquerra, <kbd>←</kbd> torna enrere. Al mig hi ha el nom de la pantalla. A la dreta, <kbd>⋮</kbd> obre el menú. Al final de tots els menús hi ha <b>Ajustos</b>, <b>Ajuda</b> i <b>Crèdits</b>.</p>
+<figure><img src="img/grups.jpg" alt="Pantalla Grups"><figcaption>Grups: la pantalla inicial, amb un grup per targeta.</figcaption></figure>
+<ul>
+  <li><b>Grups</b> (pantalla inicial): toca un grup per obrir-lo. Mantén-lo premut i arrossega'l per canviar l'ordre. Menú: Uneix-te a un grup, Abandona un grup, Crea un grup i Esborra un grup.</li>
+  <li><b>Grup</b>: components, repertori, llistes de grup i llistes privades. Menú: Gestió del grup (administrador) i Sincronitza.</li>
+  <li><b>Tema</b>: pestanyes Partitures, Info i Diari.</li>
+</ul>
+<p>A les llistes, les files s'alternen en clar i fosc perquè es distingeixin bé. En algunes files, <b>mantenir premut 2 segons</b> obre més opcions.</p>
+<p>Toca el <b>logo</b> de la pantalla Grups per canviar d'usuari virtual (només en versions de proves).</p>
+
+<h2 id="grup">Crear i esborrar un grup (administrador)</h2>
+<ol>
+  <li>A <b>Grups</b>, <kbd>⋮</kbd> › <b>Crea un grup</b>. Escriu el nom del grup i el teu nom dins el grup.</li>
+  <li>S'obre Dropbox al navegador: entra-hi amb el teu compte i prem <b>Permetre</b>. Així el servidor EnSolFa pot desar el grup a <code>Aplicaciones/EnSolFa</code> del teu Dropbox. Torna a l'app i prem <b>Continua</b>.</li>
+  <li>Tu quedes com a administrador i com a músic del grup. L'app et proposa enviar la primera invitació.</li>
+  <li>Dins el grup, toca el repertori i crea els temes amb <kbd>⋮</kbd> › <b>Afegeix un tema</b>.</li>
+</ol>
+<ul>
+  <li><b>Esborra un grup</b> (només l'administrador, demana la contrasenya): esborra tota la carpeta del grup del núvol, per a tots els músics.</li>
+  <li><b>Abandona un grup</b> (grups dels quals no ets administrador): només el treu del teu mòbil.</li>
+</ul>
+
+<h2 id="unir">Unir-se a un grup</h2>
+<ol>
+  <li>A <b>Grups</b>, <kbd>⋮</kbd> › <b>Uneix-te a un grup</b>.</li>
+  <li>Tria <b>📷 Escaneja el codi QR de la invitació</b> o <b>✉ Enganxa el codi de la invitació</b> (té la forma <code>ENSOLFA-XXXX-XXXX-XXXX</code>). No cal cap clau a part.</li>
+  <li>Escriu el teu nom dins el grup. Amb una invitació <b>personal</b> ocupes la fitxa que l'administrador t'havia preparat (amb les particel·les assignades), i les teves dades substitueixen les que hi havia.</li>
+</ol>
+<p>Cada invitació serveix per a una sola persona i caduca al cap d'uns dies. Si caduca, demana'n una de nova.</p>
+<p class="nota">Si escaneges el QR amb la càmera del mòbil abans de tenir l'app, s'obre la pàgina per instal·lar-la.</p>
+
+<h2 id="components">Components i gestió del grup</h2>
+<p>A la pàgina del grup, sota el nom i l'administrador, hi ha la llista de components: nom i instruments. El teu nom porta una <b>★</b> al davant. Els <b>no connectats</b> surten en gris. L'administrador pot canviar l'ordre dels components: en mantenir-ne un premut, l'arrossega amb el dit on vulgui. L'ordre es guarda per a tot el grup.</p>
+<figure><img src="img/grup.jpg" alt="Pàgina d'un grup"><figcaption>La pàgina del grup: components (el teu nom amb ★), repertori i llistes. Hem tapat els noms dels altres músics.</figcaption></figure>
+<figure><img src="img/gestio.jpg" alt="Gestió del grup"><figcaption>Gestió del grup (menú ⋮): administrador, accés i llista de músics. Hem tapat els telèfons, els correus i els noms.</figcaption></figure>
+<ul>
+  <li>Toca un component per veure'n la fitxa. Al costat del telèfon i del correu hi ha els botons per contactar-hi: 💬 WhatsApp, 📞 trucada, ✉️ SMS i 📧 correu.</li>
+  <li><b>＋ Nou component</b> (administrador), al final de la llista: crea un músic <b>no connectat</b> o envia una invitació per a un músic nou. Al músic no connectat li pots assignar particel·les i, quan vulguis, enviar-li una invitació personal.</li>
+</ul>
+<p>Al final de la fitxa, l'administrador té aquestes opcions:</p>
+<ul>
+  <li><b>Notes de l'administrador</b>: apunts sobre el músic que només veu l'administrador. Es desen <b>xifrades</b>.</li>
+  <li><b>Desconnecta</b>: li treu l'accés sense esborrar res. La fitxa i les particel·les assignades es conserven.</li>
+  <li><b>Elimina</b>: treu tota la seva informació del núvol.</li>
+  <li><b>Envia invitació</b>: invitació personal per connectar-se a aquesta fitxa (codi i QR). <b>Comparteix</b> obre directament el <b>WhatsApp</b> o el <b>correu</b> del músic amb el missatge ja escrit (si a la fitxa hi ha el telèfon i el correu, primer el mitjà que prefereix; si no n'hi ha cap, pots triar l'app).</li>
+</ul>
+<p>En desconnectar o eliminar un músic, també es dona de baixa del servidor: perd l'accés en menys de 15 minuts i els altres no han de fer res. Al seu mòbil, el grup queda marcat «⚠ Desvinculat del núvol» i conserva el que ja tenia.</p>
+<p class="nota">WhatsApp no deixa que cap app escrigui sola en un grup (només ho permet WhatsApp Business, de pagament). Per això EnSolFa obre WhatsApp amb el missatge ja escrit i tu només has de tocar el grup i <b>Envia</b>. El missatge també queda copiat, per si cal enganxar-lo.</p>
+<p><b>Gestió del grup</b> (<kbd>⋮</kbd> dins el grup, només l'administrador):</p>
+<ul>
+  <li><b>Envia una invitació (músic nou)</b> i <b>Afegeix un músic no connectat</b>.</li>
+  <li><b>Persones i dispositius</b>: qui té accés i des de quins mòbils. Pots treure un dispositiu, donar algú de baixa o fer-lo administrador.</li>
+  <li><b>Associa un grup de WhatsApp</b>: enganxa l'enllaç d'invitació del grup de WhatsApp (a WhatsApp: grup › nom del grup › Convida al grup via enllaç › Copia l'enllaç). Després, tothom té a <kbd>⋮</kbd> › <b>Grup de WhatsApp</b> les opcions d'obrir el grup i d'escriure-hi un missatge, i <b>Envia un missatge a tots</b> (a Components) ofereix enviar-lo al grup de WhatsApp.</li>
+  <li><b>Canvia el nom del grup</b>: canvia el nom que es veu, sense moure la carpeta. Els músics el veuen nou en sincronitzar.</li>
+  <li><b>Passa l'administració a un altre membre</b> (demana la contrasenya). L'app et dona un <b>codi de traspàs</b> perquè el nou administrador pugui llegir les notes de l'administrador; si no l'hi dones, no les podrà veure.</li>
+</ul>
+
+<h2 id="repertori">Repertori i temes</h2>
+<figure><img src="img/repertori.png" alt="Pantalla Repertori"><figcaption>Repertori: al costat del títol, la veu que tens assignada.</figcaption></figure>
+<p>El <b>Repertori</b> és la llista de temes del grup, amb cercador. Al costat de cada títol hi ha la veu que tens assignada i, a sota, quantes partitures hi ha. Els temes amb algun àudio porten <b>🔊</b> al davant.</p>
+<figure><img src="img/tema.jpg" alt="Pestanya Partitures d'un tema"><figcaption>Un tema: Gralla 1 desplegada amb les seves tres versions (* = la bona).</figcaption></figure>
+<p>Dins un tema, la pestanya <b>Partitures</b> té tres apartats:</p>
+<ul>
+  <li><b>Partitura general</b> (franja groga) i, a <b>Particel·les</b>, una fila per instrument amb els músics que el toquen. Entre parèntesis hi ha quantes versions té, per exemple <i>Gralla 1 (3)</i>. La particel·la que tens assignada surt ressaltada amb <b>★</b>.</li>
+  <li><b>Toc llarg</b> sobre «Partitura general» o sobre un instrument: mostra o amaga totes les seves versions. La versió bona porta un <b>*</b> al davant i, a sota, les notes de la versió. L'administrador, amb un toc llarg sobre una versió, la pot marcar com a bona, editar-ne les notes o esborrar-la.</li>
+  <li><b>🔊</b> indica que hi ha àudio, al costat d'allò a què està lligat: el títol del tema, la Partitura general, un instrument o una versió concreta.</li>
+  <li><b>Tocar</b> sobre la General, un instrument o una versió: si només hi ha partitura o només àudio, s'obre directament. Si hi ha tots dos, surten dos botons grossos per triar <b>📄 Partitura</b> o <b>🔊 Àudio</b>. La General i els instruments obren la versió bona.</li>
+</ul>
+<p>Els músics s'assignen a la <b>veu</b> (l'instrument), no a una versió: si l'administrador hi afegeix una versió nova, continua sent seva.</p>
+<p>L'apartat <b>Altres</b> (administrador):</p>
+<ul>
+  <li><b>＋ Afegeix partitura / particel·la</b>: tries si és la general o de quin instrument, i la treus de l'escàner, d'un PDF del mòbil o de fotos. Si ja n'hi ha, es desa com a versió nova (01, 02…). Si no n'has marcat cap com a bona, la bona és la més nova. Al final pots escriure-hi notes.</li>
+  <li><b>＋ Afegeix àudio</b>: primer tries on va (tot el tema, la general o un instrument, o una versió concreta) i després si el graves ara o el tries d'un fitxer. Es desa amb la data, l'hora i el lloc.</li>
+  <li><b>🔊 Àudios del tema</b>: tots els àudios. Toca'n un per escoltar-lo; amb un toc llarg n'edites la nota, la data i el lloc, en canvies on va o l'esborres.</li>
+  <li><b>👥 Assigna veus als músics</b>.</li>
+</ul>
+<p>L'administrador pot <b>canviar el títol</b> d'un tema tocant el títol de dalt de la pantalla del tema (o des de <kbd>⋮</kbd> › <b>Canvia el títol</b>). El títol nou es veu a tot el grup: al repertori, a la pantalla del tema i a totes les llistes. També el canvia el camp «Títol» de la Info. La carpeta del núvol no canvia, així que les llistes, les anotacions i els àudios continuen igual.</p>
+<p>L'administrador pot esborrar un tema sencer des de <kbd>⋮</kbd> › <b>Esborra el tema</b> (demana la contrasenya, si en tens). S'esborra per a tot el grup i es treu de les llistes. No es pot desfer.</p>
+<p><b>📤 Comparteix el tema</b> (tothom) obre dues opcions:</p>
+<ul>
+  <li><b>👥 A un altre grup</b>: surten tots els teus grups, els que administres i els altres. Es copia el tema sencer (totes les versions de les partitures, els àudios, la informació, les anotacions del director i les notes de les versions). No es copien les assignacions de veus, el Diari ni les anotacions dels músics. Si administres el grup de destí, el tema va directament al seu repertori. Si no, queda pendent que el validi el seu administrador. Si ja hi ha un tema amb el mateix nom, el nou es diu «Tema (2)».</li>
+  <li><b>📄 En PDF</b>: una portada amb el logo, el títol i la informació del tema (compositor, arranjador, tempo, notes, anotacions del director…), l'índex amb la pàgina de cada document i, darrere, totes les versions de la partitura general i de cada particel·la. La bona porta un <b>*</b>. L'envies per WhatsApp, correu…</li>
+</ul>
+<p>La pestanya <b>Info</b> té les dades del tema: títol, compositor, arranjador, gènere, tonalitat, <b>tempo</b> (♩ = …), <b>durada aproximada</b> (MM:SS), veus i notes, i les anotacions del director. Si tens la <a href="#ia">IA</a> activada, <b>✨ Omple la fitxa amb IA</b> llegeix la partitura i en proposa les dades. El <b>Diari</b> recull cada bolo o assaig: data, tipus i lloc (el botó <b>📍 GPS</b> l'omple sol), les notes i, a sota, qui l'ha escrit.</p>
+
+<h2 id="llistes">Llistes</h2>
+<p>A la pàgina del grup hi ha dos apartats:</p>
+<ul>
+  <li><b>Llistes de grup</b>: les crea l'administrador i les veu tothom.</li>
+  <li><b>Llistes privades</b>: les crea cada músic i només les veu ell, al seu mòbil.</li>
+</ul>
+<p>L'administrador hi té un tercer apartat, <b>Temes rebuts pendents de validar</b>, amb els temes que li han enviat altres músics des dels seus grups. Toca'n un per mirar-ne les partitures, fer-ne el PDF, <b>acceptar-lo</b> (passa al repertori) o <b>rebutjar-lo</b> (s'esborra).</p>
+<figure><img src="img/llista.jpg" alt="Una llista de grup"><figcaption>Una llista de grup amb els temes per ordre. La 📒 de cada tema és la nota d'aquell tema dins la llista.</figcaption></figure>
+<p>Dins una llista:</p>
+<ul>
+  <li><b>Toca una peça</b> per obrir la partitura que tens assignada. Si en tens dues o més, tries quina. Si no en tens cap, s'obre la general.</li>
+  <li><b>📒 Nota del tema</b>: toca la llibreta del davant per escriure una nota sobre aquell tema <b>dins d'aquesta llista</b> (p. ex. «entrem a la segona volta»). La nota surt sencera a sota del títol.</li>
+  <li><b>Mantén premuda una peça 2 segons</b> per triar qualsevol partitura del tema. Qui pot editar la llista hi té també <b>✕ Treu de la llista</b>.</li>
+  <li>Arrossega <b>≡</b> per canviar l'ordre de les peces.</li>
+  <li><kbd>⋮</kbd> › <b>Toca des del principi</b>: obre totes les peces seguides.</li>
+  <li><kbd>⋮</kbd> › <b>Comparteix la llista</b>: fa un PDF amb una portada (logo, grup, llista, índex amb l'ordre, la veu i la nota de cada tema) i, darrere, les partitures generals o les teves particel·les. El pots enviar per WhatsApp, correu…</li>
+  <li><kbd>⋮</kbd> › <b>Esborra la llista</b>: la privada, del teu mòbil; la del grup (només l'administrador), per a tothom. Les partitures no s'esborren.</li>
+</ul>
+
+<h2 id="lector">Lector de partitures</h2>
+<ul>
+  <li>Toca la <b>vora dreta</b> per avançar i la <b>vora esquerra</b> per tornar enrere.</li>
+  <li>Toca el <b>centre</b> per obrir la barra: peça anterior i següent, zoom, ajustar, mode nit, anotar, 📝 notes i 🔊 àudio (si la partitura en té). Toca fora de la barra per tancar-la.</li>
+  <li>La pantalla <b>gira segons el mòbil</b>. Amb el botó <b>⟳ Gira sol</b> la pots bloquejar en <b>vertical</b> o en <b>horitzontal</b>. Cada toc canvia el mode.</li>
+  <li>Les anotacions dibuixades són compartides a la partitura general i personals (només al teu mòbil) a les particel·les.</li>
+</ul>
+
+<h2 id="ajustos">Ajustos i crèdits</h2>
+<ul>
+  <li><b>Ajustos</b> (a tots els menús): nom, correu, telèfon, instruments que toques, mitjà de contacte preferit, contrasenya i idioma. Les dades de contacte es copien a tots els teus grups. La contrasenya es demana per passar l'administració d'un grup o esborrar-lo.</li>
+  <li><b>Partitures</b>: per defecte es queden al núvol i només es baixa la que obres, que llavors queda desada al mòbil (cal connexió la primera vegada que l'obres). Si vols tocar sense connexió, tria <b>Baixa-les totes al mòbil</b>. Si tornes a deixar-les al núvol, pots alliberar l'espai de les que ja tenies baixades.</li>
+  <li><b>Mida de la lletra</b>: de ×0,7 a ×1,5 per a totes les pantalles de l'app.</li>
+  <li><b>Intel·ligència artificial</b>: proveïdor, model i clau de l'API del teu compte. Vegeu <a href="#ia">IA</a>.</li>
+  <li><b>Comptes</b>: no cal cap compte de núvol propi. Hi surten els teus grups, el nom amb què hi ets, si n'ets l'administrador o músic i si estan connectats al servidor EnSolFa.</li>
+  <li><b>Comparteix l'app</b>: mostra el QR de la pàgina de descàrrega.</li>
+  <li><b>Crèdits</b> (sota Ajuda): logo, creador, data de la versió, número de versió i compilació.</li>
+</ul>
+<figure><img src="img/ajustos.jpg" alt="Ajustos"><figcaption>Ajustos: el teu perfil (hem tapat el correu i el telèfon).</figcaption></figure>
+
+<h2 id="ia">Intel·ligència artificial (opcional)</h2>
+<p>EnSolFa pot fer servir la IA <b>del teu propi compte</b> de Claude, ChatGPT o Gemini. L'app no té cap IA pròpia: el consum te'l cobra el proveïdor a tu, i qui no hi posa cap clau té l'app igual, però sense aquestes funcions.</p>
+<p><b>Què fa ara:</b> llegeix la partitura (la general o, si no n'hi ha, la primera particel·la) i proposa el títol, el compositor, l'arranjador, el gènere, la tonalitat i les veus del tema. Tu ho revises i no es desa res fins que toques <b>Desa</b>. Ho pots demanar a <b>Info</b> › <b>✨ Omple la fitxa amb IA</b>, i també es proposa sol en pujar la partitura general (es pot desactivar a Ajustos). Llegir una partitura costa uns pocs cèntims.</p>
+<h3>Com aconseguir una clau de l'API</h3>
+<p><b>Important:</b> les subscripcions normals (Claude Pro o Max, ChatGPT Plus, Gemini Advanced) <b>no inclouen l'API</b>. Cal un compte de desenvolupador, on es posa una targeta i es carrega saldo (a partir d'uns 5 €).</p>
+<ol>
+  <li><b>Claude</b>: entra a <a href="https://console.anthropic.com/">console.anthropic.com</a>, ves a <i>Billing</i> i carrega saldo. Després, a <i>API keys</i>, toca <i>Create key</i> i copia la clau (comença per <code>sk-ant-</code>).</li>
+  <li><b>ChatGPT</b>: entra a <a href="https://platform.openai.com/">platform.openai.com</a>, carrega saldo a <i>Billing</i> i crea la clau a <i>API keys</i> (comença per <code>sk-</code>).</li>
+  <li><b>Gemini</b>: entra a <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a> i toca <i>Create API key</i> (comença per <code>AIza</code>). Té un nivell gratuït amb límits.</li>
+</ol>
+<p>Després, a l'app: <kbd>⋮</kbd> › <b>Ajustos</b> › <b>Intel·ligència artificial</b>. Tria el proveïdor i el model, enganxa la clau i toca <b>Desa i prova la clau</b>. Si funciona, queda activada.</p>
+<p>La clau es guarda <b>xifrada només al teu mòbil</b> i no es comparteix amb el grup ni amb ningú. Per treure-la, toca <b>Desactiva la IA i esborra la clau</b>. Per controlar la despesa, a la consola del proveïdor pots posar un límit mensual.</p>
+
+<h2 id="sync">Sincronització</h2>
+<ul>
+  <li>Cada mòbil té una còpia del grup: partitures, àudios, info, diari, components i llistes de grup.</li>
+  <li>Es baixen els canvis en obrir el grup i amb <kbd>⋮</kbd> › <b>Sincronitza</b>.</li>
+  <li>El que canvies al mòbil es puja de seguida. Sense connexió, es puja a la propera sincronització.</li>
+  <li>Tot passa pel servidor EnSolFa: el mòbil no té cap accés directe al Dropbox de l'administrador.</li>
+</ul>
+
+<h2 id="estructura">On es guarda la informació</h2>
+<p>Cada grup és una carpeta al Dropbox de l'administrador, dins de <code>Aplicaciones/EnSolFa</code>, i cada mòbil en té una còpia. Dins la carpeta del grup hi ha:</p>
+<ul>
+  <li><b>MUSICS</b>: una carpeta per músic amb les seves dades de contacte i instruments.</li>
+  <li><b>LLISTES</b>: les llistes de peces del grup, amb una nota per a cada tema.</li>
+  <li><b>REPERTORI</b>: una carpeta per tema amb la fitxa (Info), les versions de la general i de les particel·les (i quina és la bona), els àudios, el diari, les anotacions del director i les assignacions.</li>
+  <li><b>_grup.json</b> i <b>_admin</b>: la fitxa del grup (signada per l'administrador) i les notes de l'administrador, xifrades.</li>
+</ul>
+<p>Els teus dibuixos sobre les particel·les i les llistes privades només són al teu mòbil: no es pugen al núvol.</p>
+<p><a href="estructura.html">Mira el diagrama complet de la carpeta d'un grup</a>, amb qui pot escriure cada fitxer.</p>
+
+<h2 id="proves">Usuaris virtuals (versions de proves)</h2>
+<p>Mentre l'app és a la versió 00.xx pots provar-la com si tinguessis més mòbils. Cada usuari virtual comença sense cap grup i té les seves pròpies dades.</p>
+<ol>
+  <li>A <b>Grups</b>, toca el <b>logo</b> › <b>Nou usuari virtual</b>. A totes les pantalles surt la franja «🧪 Usuari virtual: …».</li>
+  <li>Uneix-te al grup amb una invitació, com un músic qualsevol.</li>
+  <li>Per tornar a ser tu, toca el logo › <b>Jo</b>.</li>
+</ol>
+
+<h2 id="problemes">Problemes freqüents</h2>
+<ul>
+  <li><b>No veig les partitures noves</b>: dins el grup, <kbd>⋮</kbd> › <b>Sincronitza</b>.</li>
+  <li><b>No es puja un canvi</b>: comprova la connexió i torna a sincronitzar. El missatge de sota la barra n'explica el motiu.</li>
+  <li><b>La invitació no funciona</b>: copia el codi sencer (<code>ENSOLFA-XXXX-XXXX-XXXX</code>). Cada invitació només es pot fer servir una vegada i caduca: si cal, demana'n una de nova.</li>
+  <li><b>«Desvinculat del núvol»</b>: l'administrador t'ha donat de baixa. Demana-li una invitació nova.</li>
+  <li><b>«Aquest grup és d'una versió antiga»</b>: treu el grup del mòbil i torna-t'hi a unir amb una invitació.</li>
+</ul>
+</main>
+<footer>EnSolFa</footer>
+</body>
+</html>
