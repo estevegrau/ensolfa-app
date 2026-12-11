@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EnSolFa · Com es fa una multipista</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; color: #222; background: #fafafa; line-height: 1.5; }
+  header { background: #fff; text-align: center; padding: 20px 16px 8px; border-bottom: 1px solid #eee; }
+  header img { width: 120px; height: auto; }
+  main { max-width: 720px; margin: 0 auto; padding: 8px 18px 40px; }
+  h1 { font-size: 1.5rem; margin: 8px 0 0; }
+  h2 { font-size: 1.15rem; margin-top: 28px; color: #b23a3a; }
+  nav a { display: inline-block; margin: 4px 8px 4px 0; }
+  code, kbd { background: #eee; padding: 1px 5px; border-radius: 4px; }
+  .nota { background: #fff7e0; border-left: 4px solid #e0b000; padding: 8px 12px; }
+  figure { margin: 16px auto; text-align: center; }
+  figure img { max-width: 300px; width: 80%; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
+  figcaption { font-size: .85rem; color: #666; margin-top: 6px; }
+  footer { text-align: center; color: #888; font-size: .85rem; padding: 20px; }
+</style>
+</head>
+<body>
+<header>
+  <img alt="Logo d'EnSolFa" src="data:image/png;base64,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">
+  <h1>Com es fa una multipista</h1>
+  <p>Lector de partitures per a grups de músics · <a href="ajuda.html">Torna a l'ajuda</a></p>
+</header>
+<main>
+<p>Una <b>multipista</b> és una peça gravada per pistes: un fitxer d'àudio per a cada veu (Gralla 1, Gralla 2, Gralla baixa, Percussió…). A l'app totes sonen juntes i cada músic pot <b>silenciar</b> la seva pista (🔇) per tocar-la a sobre i assajar. La pista de la particel·la que tens assignada ja surt silenciada.</p>
+
+<nav>
+  <a href="#regles">Les tres regles</a>
+  <a href="#reaper">Exportar des de Reaper</a>
+  <a href="#altres">Altres programes</a>
+  <a href="#pujar">Pujar-la a EnSolFa</a>
+  <a href="#escoltar">Escoltar-la i assajar</a>
+  <a href="#problemes">Si alguna cosa no va</a>
+</nav>
+
+<h2 id="regles">Les tres regles</h2>
+<ol>
+  <li><b>Un fitxer per pista.</b> Cada veu en un fitxer a part. Si dues gralles toquen el mateix, poden anar juntes en una sola pista.</li>
+  <li><b>Totes comencen al mateix instant.</b> Totes les pistes han de començar a 0:00 del projecte, encara que una veu no toqui fins més tard (el principi queda en silenci). Si no, sonaran desquadrades.</li>
+  <li><b>El nom del fitxer és el nom de la pista.</b> Posa-li el nom de la particel·la tal com surt a l'app («Gralla 1», «Gralla 2», «Percussió»). Així l'app sap quina pista és la de cada músic i la silencia sola.</li>
+</ol>
+<p class="nota">Formats: <b>MP3</b> (recomanat, pesa poc: uns 2–3 MB per pista i minut a 192 kbps), M4A o WAV (molta qualitat, però pesa unes 10 vegades més). Totes les pistes millor amb el mateix format i la mateixa freqüència (44,1 kHz).</p>
+
+<h2 id="reaper">Exportar des de Reaper</h2>
+<ol>
+  <li><b>Prepara el projecte.</b> Una pista de Reaper per veu, amb el nom de la particel·la (doble clic al nom de la pista per canviar-lo). Ajusta el volum de cada pista perquè la barreja soni bé: l'app respecta aquests volums.</li>
+  <li><b>Si vols metrònom o compte d'entrada</b>, fes-ne una pista més (p. ex. «Metrònom»). A l'app es podrà apagar o deixar com qualsevol altra.</li>
+  <li><b>Selecciona les pistes</b> que vols exportar (clic a la primera, <kbd>Ctrl</kbd>+clic a les altres). No cal seleccionar el metrònom intern de Reaper.</li>
+  <li>Obre <b>File › Render…</b> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd>) i posa:
+    <ul>
+      <li><b>Source:</b> «Selected tracks (stems)».</li>
+      <li><b>Bounds:</b> «Entire project». Així totes comencen al mateix punt i duren el mateix. (També pot ser «Time selection» si en vols només un tros, però la mateixa per a totes.)</li>
+      <li><b>Directory:</b> una carpeta nova per a aquesta peça, p. ex. <code>Documents\EnSolFa\Ball de cordes</code> o dins del Dropbox.</li>
+      <li><b>File name:</b> <code>$track</code> (cada fitxer es dirà com la pista).</li>
+      <li><b>Sample rate:</b> 44100 Hz. <b>Channels:</b> Stereo.</li>
+      <li><b>Format:</b> MP3 (LAME), 192 kbps. Si no el tens, WAV 16 bits també va bé.</li>
+      <li>Deixa sense marcar «Tail» o posa-hi el mateix per a totes.</li>
+    </ul>
+  </li>
+  <li>Prem <b>Render N files</b>. A la carpeta hi trobaràs «Gralla 1.mp3», «Gralla 2.mp3», «Percussió.mp3»…</li>
+</ol>
+<p class="nota">Si els fitxers surten amb un prefix comú («Ball de cordes - Gralla 1.mp3»), no passa res: l'app treu el tros comú del davant si va separat per un guió.</p>
+
+<h2 id="altres">Altres programes</h2>
+<p>Amb qualsevol programa (Audacity, MuseScore, Logic, Cubase…) funciona igual si compleixes les <a href="#regles">tres regles</a>: exporta cada pista per separat, des del principi del projecte fins al final, amb el nom de la veu.</p>
+<ul>
+  <li><b>Audacity:</b> <i>Fitxer › Exporta › Exporta múltiples</i>, «Divideix els fitxers segons: Pistes» i «Anomena els fitxers: Fes servir el nom de la pista». Abans, fes que totes les pistes comencin a 0 (si una comença més tard, afegeix-hi silenci al davant).</li>
+  <li><b>MuseScore:</b> silencia totes les veus menys una al mesclador i exporta en MP3; repeteix-ho per a cada veu i canvia el nom del fitxer.</li>
+</ul>
+
+<h2 id="pujar">Pujar-la a EnSolFa</h2>
+<p>Només ho pot fer l'administrador del grup.</p>
+<ul>
+  <li><b>Des de l'ordinador (més còmode):</b> obre la web d'EnSolFa, entra al tema i, al capítol <b>Àudios</b>, toca <b>＋ Afegeix un àudio</b> › <b>🎚 Multipista</b>. Selecciona tots els fitxers de la carpeta de cop (<kbd>Ctrl</kbd>+<kbd>A</kbd>), escriu un comentari i el lloc si vols, i prem <b>Puja</b>.</li>
+  <li><b>Des del mòbil Android:</b> deixa els fitxers en una carpeta del Dropbox (o copia'ls al mòbil). A l'app, tema › <b>Àudios</b> › <b>＋ Afegeix àudio</b> › <b>🎚 Multipista</b>, obre la carpeta al selector i marca'ls tots (toc llarg al primer i toc als altres).</li>
+</ul>
+<p>Cal triar almenys dues pistes. La multipista surt al capítol Àudios del tema, abans que els àudios normals, amb el nom de les pistes, la data de creació, el lloc i el comentari. L'administrador el pot editar tocant-la › <b>📝 Comentari, data i lloc</b>.</p>
+
+<h2 id="escoltar">Escoltar-la i assajar</h2>
+<ul>
+  <li>Toca la multipista: la primera vegada es baixen i es preparen les pistes (triga uns segons); després ja queden al mòbil.</li>
+  <li>Hi ha un sol ▶/⏸, la barra de temps i <b>⏮ Inici</b>. Totes les pistes van sincronitzades.</li>
+  <li>Cada pista té <b>🔊/🔇</b> per silenciar-la i una barra de volum. Silencia la teva veu i toca a sobre.</li>
+  <li>L'administrador pot fer <b>✂ Retalla</b>: es veu l'ona de la barreja i totes les pistes es tallen pel mateix lloc.</li>
+</ul>
+
+<h2 id="problemes">Si alguna cosa no va</h2>
+<ul>
+  <li><b>Les pistes sonen desquadrades:</b> no començaven totes a 0:00. Torna a exportar amb <i>Bounds: Entire project</i>.</li>
+  <li><b>La meva pista no surt silenciada:</b> el nom del fitxer no coincideix amb el de la particel·la assignada. Torna-la a pujar amb el nom bo, o silencia-la a mà amb 🔇.</li>
+  <li><b>Triga molt a obrir-se:</b> fitxers WAV molt grans. Exporta en MP3.</li>
+</ul>
+</main>
+<footer>EnSolFa</footer>
+</body>
+</html>
