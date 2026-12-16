@@ -1,0 +1,17 @@
+{
+  "name": "EnSolFa",
+  "short_name": "EnSolFa",
+  "description": "Gestió musical integral: partitures i repertori del teu grup",
+  "lang": "ca",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1C1F24",
+  "theme_color": "#ECB13B",
+  "icons": [
+    { "src": "icons/icona-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icona-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

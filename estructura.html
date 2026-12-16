@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EnSolFa · Estructura d'un grup</title>
+<link rel="icon" href="logo.png">
+<style>
+:root{--bg:#1C1F24;--ink:#ECEEF1;--mut:#A4AAB4;--blue:#24324F;--yel:#ECB13B;--red:#d13c32;
+--card:#272B32;--line:#363B44;--fold:#ECB13B;--file:#3A3F48;--alt:#2C3038}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(24px,4vw,34px);text-align:center;margin-top:18px}h2{font-size:20px;margin-bottom:12px;color:var(--yel)}
+.band{padding:0 16px}
+main{padding:20px 0 30px}
+.wrap{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+section.band{margin-top:16px}
+.top{max-width:1240px;margin:0 auto}
+.logo{background:#F9FAF5;border-radius:22px;padding:16px;text-align:center}.logo img{max-height:140px;max-width:100%}
+.lema{text-align:center;color:var(--mut);max-width:70ch;margin:6px auto 0}
+.lema a{color:var(--yel)}
+header.barra{position:sticky;top:0;z-index:5;background:var(--yel);color:var(--blue);display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:20px;font-weight:600}
+header.barra a{flex:0 0 34px;color:var(--blue);text-decoration:none;font-size:22px;line-height:1}header.barra span{flex:1;text-align:center}header.barra .espai{flex:0 0 34px}
+.wrap{max-width:1240px;margin:0 auto}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;margin-top:14px;font-size:15px;color:var(--ink)}
+.legend i{font-style:normal}.legend span{display:flex;align-items:center;gap:8px}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:1px 9px;border-radius:99px;white-space:nowrap;line-height:1.5}
+.chip.a{background:var(--blue);color:#fff;outline:1px solid #5b6a92}
+.chip.m{background:var(--yel);color:#24324F}
+.chip.t{background:transparent;color:var(--ink);outline:2px dashed var(--yel);outline-offset:-2px}
+.chip.b{background:var(--red);color:#fff}
+.tree{list-style:none;margin:0;padding:8px 0;background:#1C1F24;border-radius:14px;border:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:4px 20px;padding:7px 18px 7px calc(18px + var(--d)*24px);
+ background-image:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 24px);background-size:calc(var(--d)*24px) 100%;background-position:26px 0;background-repeat:no-repeat}
+.row:nth-child(even){background-color:var(--alt)}
+.nm{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.nm b{font-weight:700;overflow-wrap:anywhere}
+.dir .nm b{color:#f2c867}
+.i{width:18px;height:16px;flex:none}.file .i{width:14px;height:18px}
+.ds{color:var(--mut);font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.box{border-top:4px solid var(--yel);padding-top:14px}
+.box.s{border-color:var(--red)}
+ul.l{margin:0;padding-left:20px}ul.l li{margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--yel)}
+.note{color:var(--mut);font-size:14px;margin-top:14px}
+@media(max-width:760px){.row{grid-template-columns:1fr;padding-left:calc(14px + var(--d)*14px);background-size:calc(var(--d)*14px) 100%;background-image:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 14px);background-position:18px 0}.cols{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<header class="barra"><a href="ajuda.html#estructura" aria-label="Enrere">←</a><span>Estructura</span><span class="espai"></span></header>
+<main>
+<div class="band"><div class="top">
+<div class="logo"><img src="logo.png" alt="EnSolFa · Gestió musical integral"></div>
+<h1>Com s'organitza la informació d'un grup</h1>
+<p class="lema">Cada grup és una carpeta al núvol. Aquí hi ha la carpeta sencera, amb un tema i un músic d'exemple, qui pot escriure cada fitxer i el que només es guarda al mòbil de cada músic. <a href="ajuda.html#estructura">Torna a l'ajuda</a></p>
+<div class="legend"><span><i class="chip a">Administrador</i> només l'escriu l'administrador</span><span><i class="chip m">El músic</i> l'escriu el propi músic</span><span><i class="chip b">★ bona</i> versió marcada</span></div>
+</div></div>
+<section class="band"><div class="wrap">
+<h2>La carpeta del grup al núvol</h2>
+<ul class="tree">
+<li class="row dir" style="--d:0"><span class="nm"><svg viewBox="0 0 20 16" class="i"><path d="M1 3a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="var(--fold)"/></svg><b>Aplicaciones/EnSolFa/</b></span><span class="ds">Carpeta de l&#x27;app al Dropbox de l&#x27;administrador. Hi ha una subcarpeta per grup.</span></li>
+<li class="row dir" style="--d:1"><span class="nm"><svg viewBox="0 0 20 16" class="i"><path d="M1 3a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="var(--fold)"/></svg><b>Grallers de Matadepera Sib/</b></span><span class="ds">La carpeta del grup. Tot el que hi ha aquí es copia, amb la mateixa estructura, a cada mòbil.</span></li>
+<li class="row file" style="--d:2"><span class="nm"><svg viewBox="0 0 16 20" class="i"><path d="M2 1h8l5 5v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="var(--file)" stroke="var(--line)"/><path d="M10 1v5h5" fill="none" stroke="var(--line)"/></svg><b>_grup.json</b><span class="chip a">Administrador</span></span><span class="ds">Fitxa del grup: id, nom, servei, qui és l&#x27;administrador i la seva signatura digital, perquè ningú es pugui fer administrador editant el fitxer.</span></li>
+<li class="row file" style="--d:2"><span class="nm"><svg viewBox="0 0 16 20" class="i"><path d="M2 1h8l5 5v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="var(--file)" stroke="var(--line)"/><path d="M10 1v5h5" fill="none" stroke="var(--line)"/></svg><b>Agenda.json</b><span class="chip a">Administrador</span></span><span class="ds">L&#x27;agenda del grup: bolos, assajos i esdeveniments amb data, hora, comentari i, si cal, la llista de grup associada.</span></li>
+<li class="row file" style="--d:2"><span class="nm"><svg viewBox="0 0 16 20" class="i"><path d="M2 1h8l5 5v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="var(--file)" stroke="var(--line)"/><path d="M10 1v5h5" fill="none" stroke="var(--line)"/></svg><b>_whatsapp.json</b><span class="chip a">Administrador</span></span><span class="ds">L&#x27;enllaç del grup de WhatsApp associat, si n&#x27;hi ha.</span></li>
+<li class="row dir" style="--d:2"><span class="nm"><svg viewBox="0 0 20 16" class="i"><path d="M1 3a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="var(--fold)"/></svg><b>_admin/</b><span class="chip a">Administrador</span></span><span class="ds">Zona de l&#x27;administrador. Es crea quan escriu la primera nota.</span></li>
+<li class="row file" style="--d:3"><span class="nm"><svg viewBox="0 0 16 20" class="i"><path d="M2 1h8l5 5v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="var(--file)" stroke="var(--line)"/><path d="M10 1v5h5" fill="none" stroke="var(--line)"/></svg><b>Notes.json</b><span class="chip a">Administrador</span></span><span class="ds">Notes de l&#x27;administrador sobre cada músic. Va xifrat: només el pot llegir l&#x27;administrador. Quan passa l&#x27;administració a un altre, pot decidir si el nou administrador les podrà veure.</span></li>
+<li class="row dir" style="--d:2"><span class="nm"><svg viewBox="0 0 20 16" class="i"><path d="M1 3a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="var(--fold)"/></svg><b>MUSICS/</b></span><span class="ds">Una carpeta per cada músic del grup, amb el nom que té dins el grup. Tots són músics; l&#x27;administrador és el que diu _grup.json.</span></li>
+<li class="row dir" style="--d:3"><span class="nm"><svg viewBox="0 0 20 16" class="i"><path d="M1 3a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="var(--fold)"/></svg><b>Esteve Grau/</b></span><span class="ds">Es crea quan l&#x27;administrador dona d&#x27;alta o convida el músic.</span></li>
+<li class="row file" style="--d:4"><span class="nm"><svg viewBox="0 0 16 20" class="i"><path d="M2 1h8l5 5v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="var(--file)" stroke="var(--line)"/><path d="M10 1v5h5" fill="none" stroke="var(--line)"/></svg><b>Dades.json</b><span class="chip m">El músic</span></span><span class="ds">Compte, correu, telèfon (si el vol compartir), mitjà preferit i instruments. Si el músic encara no s&#x27;ha connectat, l&#x27;omple l&#x27;administrador; quan s&#x27;hi connecta, mana el que escriu el músic.</span></li>
+<li class="row dir" style="--d:2"><span class="nm"><svg viewBox="0 0 20 16" class="i"><path d="M1 3a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="var(--fold)"/></svg><b>_personal/</b></span><span class="ds">Temes enviats des d&#x27;altres grups.</span></li>
+<li class="row dir" style="--d:3"><span class="nm"><svg viewBox="0 0 20 16" class="i"><path d="M1 3a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="var(--fold)"/></svg><b>&lt;qui l&#x27;envia&gt;/REBUTS/&lt;tema&gt;/</b><span class="chip m">Qui l&#x27;envia</span></span><span class="ds">Un tema rebut, pendent que l&#x27;administrador l&#x27;accepti (passa a REPERTORI) o el rebutgi. Només el veuen qui l&#x27;envia i l&#x27;administrador.</span></li>
+<li class="row dir" style="--d:2"><span class="nm"><svg viewBox="0 0 20 16" class="i"><path d="M1 3a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="var(--fold)"/></svg><b>LLISTES/</b></span><span class="ds">Llistes de peces del grup, les que veu tothom.</span></li>
+<li class="row file" style="--d:3"><span class="nm"><svg viewBox="0 0 16 20" class="i"><path d="M2 1h8l5 5v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="var(--file)" stroke="var(--line)"/><path d="M10 1v5h5" fill="none" stroke="var(--line)"/></svg><b>Repertori 01.json</b><span class="chip a">Administrador</span></span><span class="ds">Nom de la llista, ordre dels temes i una nota per a cada tema.</span></li>
+<li class="row dir" style="--d:2"><span class="nm"><svg viewBox="0 0 20 16" class="i"><path d="M1 3a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="var(--fold)"/></svg><b>REPERTORI/</b></span><span class="ds">Una carpeta per tema. Es crea buida amb el grup.</span></li>
+<li class="row dir" style="--d:3"><span class="nm"><svg viewBox="0 0 20 16" class="i"><path d="M1 3a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="var(--fold)"/></svg><b>El Gafe/</b></span><span class="ds">Un tema. La carpeta és l&#x27;identificador fix; el títol que es veu és el d&#x27;Info.json. En crear-lo es fan GENERAL, PARTICEL·LES, ASSIGNACIONS i Info.json.</span></li>
+<li class="row file" style="--d:4"><span class="nm"><svg viewBox="0 0 16 20" class="i"><path d="M2 1h8l5 5v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="var(--file)" stroke="var(--line)"/><path d="M10 1v5h5" fill="none" stroke="var(--line)"/></svg><b>Info.json</b><span class="chip a">Administrador</span></span><span class="ds">Fitxa del tema: títol, compositor, arranjador, gènere, tonalitat, veus, tempo (negra = XX), durada aproximada (MM:SS) i notes generals.</span></li>
+<li class="row file" style="--d:4"><span class="nm"><svg viewBox="0 0 16 20" class="i"><path d="M2 1h8l5 5v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="var(--file)" stroke="var(--line)"/><path d="M10 1v5h5" fill="none" stroke="var(--line)"/></svg><b>Versions.json</b><span class="chip a">Administrador</span></span><span class="ds">Quina versió de cada partitura és la bona (s&#x27;obre per defecte), les notes de cada versió i a quines veus s&#x27;enllaça cada document de COMPARTIDES.</span></li>
+<li class="row file" style="--d:4"><span class="nm"><svg viewBox="0 0 16 20" class="i"><path d="M2 1h8l5 5v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="var(--file)" stroke="var(--line)"/><path d="M10 1v5h5" fill="none" stroke="var(--line)"/></svg><b>Diari.json</b><span class="chip a">Administrador</span></span><span class="ds">Les <b>Notes</b> del tema: data i hora, lloc, text i qui l&#x27;ha escrita. El fitxer conserva el nom antic.</span></li>
+<li class="row dir" style="--d:4"><span class="nm"><svg viewBox="0 0 20 16" class="i"><path d="M1 3a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="var(--fold)"/></svg><b>GENERAL/</b><span class="chip a">Administrador</span></span><span class="ds">La partitura general, totes les versions.</span></li>
+<li class="row file" style="--d:5"><span class="nm"><svg viewBox="0 0 16 20" class="i"><path d="M2 1h8l5 5v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="var(--file)" stroke="var(--line)"/><path d="M10 1v5h5" fill="none" stroke="var(--line)"/></svg><b>El Gafe$01.pdf</b><span class="chip a">Administrador</span></span><span class="ds">Versió 01.</span></li>
+<li class="row file" style="--d:5"><span class="nm"><svg viewBox="0 0 16 20" class="i"><path d="M2 1h8l5 5v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="var(--file)" stroke="var(--line)"/><path d="M10 1v5h5" fill="none" stroke="var(--line)"/></svg><b>El Gafe$02.pdf</b><span class="chip b">★ bona</span><span class="chip a">Administrador</span></span><span class="ds">Versió 02. Si no se&#x27;n marca cap de bona, s&#x27;obre la darrera.</span></li>
+<li class="row dir" style="--d:4"><span class="nm"><svg viewBox="0 0 20 16" class="i"><path d="M1 3a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="var(--fold)"/></svg><b>PARTICEL·LES/</b><span class="chip a">Administrador</span></span><span class="ds">Les particel·les, totes les versions de cada instrument.</span></li>
+<li class="row file" style="--d:5"><span class="nm"><svg viewBox="0 0 16 20" class="i"><path d="M2 1h8l5 5v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="var(--file)" stroke="var(--line)"/><path d="M10 1v5h5" fill="none" stroke="var(--line)"/></svg><b>El Gafe$Gralla 1$01.pdf</b><span class="chip a">Administrador</span></span><span class="ds">Títol, instrument i versió separats per $.</span></li>
+<li class="row file" style="--d:5"><span class="nm"><svg viewBox="0 0 16 20" class="i"><path d="M2 1h8l5 5v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="var(--file)" stroke="var(--line)"/><path d="M10 1v5h5" fill="none" stroke="var(--line)"/></svg><b>El Gafe$Gralla Baixa$01.pdf</b><span class="chip a">Administrador</span></span><span class="ds"></span></li>
+<li class="row dir" style="--d:4"><span class="nm"><svg viewBox="0 0 20 16" class="i"><path d="M1 3a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="var(--fold)"/></svg><b>COMPARTIDES/</b><span class="chip a">Administrador</span></span><span class="ds">Documents que porten diverses veus (p. ex. un PDF amb la general i les tres gralles). Es desen un sol cop i Versions.json els enllaça a cada veu.</span></li>
+<li class="row file" style="--d:5"><span class="nm"><svg viewBox="0 0 16 20" class="i"><path d="M2 1h8l5 5v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="var(--file)" stroke="var(--line)"/><path d="M10 1v5h5" fill="none" stroke="var(--line)"/></svg><b>El Gafe$Diverses$01.pdf</b><span class="chip a">Administrador</span></span><span class="ds"></span></li>
+<li class="row dir" style="--d:4"><span class="nm"><svg viewBox="0 0 20 16" class="i"><path d="M1 3a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="var(--fold)"/></svg><b>AUDIO/</b><span class="chip a">Administrador</span></span><span class="ds">Àudios del tema, pujats o gravats per l&#x27;administrador.</span></li>
+<li class="row file" style="--d:5"><span class="nm"><svg viewBox="0 0 16 20" class="i"><path d="M2 1h8l5 5v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="var(--file)" stroke="var(--line)"/><path d="M10 1v5h5" fill="none" stroke="var(--line)"/></svg><b>Audio$01.m4a</b><span class="chip a">Administrador</span></span><span class="ds">Els àudios es numeren 01, 02…</span></li>
+<li class="row file" style="--d:5"><span class="nm"><svg viewBox="0 0 16 20" class="i"><path d="M2 1h8l5 5v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="var(--file)" stroke="var(--line)"/><path d="M10 1v5h5" fill="none" stroke="var(--line)"/></svg><b>Audios.json</b><span class="chip a">Administrador</span></span><span class="ds">Les dades de cada àudio i de cada multipista: el comentari, la data i hora i el lloc on s&#x27;ha gravat. Els àudios són de tot el tema.</span></li>
+<li class="row dir" style="--d:4"><span class="nm"><svg viewBox="0 0 20 16" class="i"><path d="M1 3a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="var(--fold)"/></svg><b>ASSIGNACIONS/</b></span><span class="ds">Qui toca cada particel·la.</span></li>
+<li class="row file" style="--d:5"><span class="nm"><svg viewBox="0 0 16 20" class="i"><path d="M2 1h8l5 5v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="var(--file)" stroke="var(--line)"/><path d="M10 1v5h5" fill="none" stroke="var(--line)"/></svg><b>Director.json</b><span class="chip a">Administrador</span></span><span class="ds">Particel·la → músics que hi assigna l&#x27;administrador. Surten primer, amb ★.</span></li>
+<li class="row dir" style="--d:4"><span class="nm"><svg viewBox="0 0 20 16" class="i"><path d="M1 3a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="var(--fold)"/></svg><b>_anotacions/</b><span class="chip a">Administrador</span></span><span class="ds">Dibuixos fets sobre la general. Són compartits: els veu tothom.</span></li>
+<li class="row file" style="--d:5"><span class="nm"><svg viewBox="0 0 16 20" class="i"><path d="M2 1h8l5 5v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="var(--file)" stroke="var(--line)"/><path d="M10 1v5h5" fill="none" stroke="var(--line)"/></svg><b>El Gafe$02.pdf.json</b><span class="chip a">Administrador</span></span><span class="ds"></span></li>
+</ul>
+<p class="note">Exemple amb el grup de proves «Grallers de Matadepera Sib», el tema «El Gafe» i el músic «Esteve Grau». Les carpetes que comencen per _ no surten com a temes a l'app.</p>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+<div class="box"><h2>El que només és al mòbil de cada músic</h2>
+<p style="margin-top:0">Això no es puja mai al núvol: només ho veu el músic, al seu mòbil. Si canvia de mòbil o esborra l'app, es perd.</p>
+<ul class="l">
+<li><b>Anotacions personals</b>: els dibuixos que fa sobre les seves particel·les.</li>
+<li><b>Llistes privades</b>: nom i ordre de temes. A l'app surten dins del grup, separades de les llistes del grup.</li>
+<li><b>Perfil</b> d'Ajustos: nom, correu, telèfon, mitjà preferit i instruments. En cada grup se'n copia una part a MUSICS/&lt;nom&gt;/Dades.json.</li>
+<li><b>Clau de l'administrador</b>: serveix per signar _grup.json i per xifrar les notes de l'administrador.</li>
+<li><b>Clau de l'API d'IA</b> de cada usuari, xifrada (opcional).</li>
+<li><b>Còpia del grup</b>: tota la carpeta del núvol. Les partitures es poden deixar al núvol i baixar-se quan s'obren.</li>
+</ul></div>
+<div class="box s"><h2>El que és al servidor</h2>
+<p style="margin-top:0">Tots els grups funcionen a través del servidor EnSolFa (Cloudflare). Les partitures no hi passen: el servidor dona permís per llegir-les i escriure-les directament al Dropbox.</p>
+<ul class="l">
+<li><b>Grups</b>: núvol, carpeta arrel, accés al Dropbox xifrat i permisos (anotacions de la general).</li>
+<li><b>Persones</b>: nom, carpeta a MUSICS, veu, telèfon, rol (administrador o músic) i data de baixa.</li>
+<li><b>Dispositius</b> de cada persona i <b>invitacions</b> personals (d'un sol ús, 7 dies).</li>
+<li><b>Registre</b> de les accions i control d'intents fallits.</li>
+</ul></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Qui llegeix i qui escriu</h2>
+<table class="stack"><thead><tr><th>Zona</th><th>Administrador</th><th>Músic</th></tr></thead><tbody>
+<tr><td>_grup.json, Agenda.json, LLISTES i REPERTORI (Info, Versions, Notes del tema, partitures, àudios, assignacions)</td><td>Llegeix i escriu</td><td>Només llegeix</td></tr>
+<tr><td>_anotacions de la general</td><td>Llegeix i escriu</td><td>Llegeix; escriu només si el grup ho permet</td></tr>
+<tr><td>_personal/&lt;nom&gt;/REBUTS</td><td>Llegeix, accepta o rebutja</td><td>Escriu els temes que envia</td></tr>
+<tr><td>MUSICS/&lt;nom&gt;/Dades.json</td><td>Llegeix tots; omple els dels músics no connectats</td><td>Llegeix tots; escriu el seu</td></tr>
+<tr><td>_admin/Notes.json</td><td>Llegeix i escriu</td><td>No el veu (i va xifrat)</td></tr>
+</tbody></table>
+<p class="note">El servidor comprova aquestes regles a cada escriptura. Les notes de l'administrador van xifrades: ni el servidor les pot llegir.</p>
+</div></section>
+</main>
+<footer style="text-align:center;color:var(--mut);font-size:13px;padding:0 16px 30px">EnSolFa · fet a Matadepera, en català · <a style="color:var(--mut)" href="https://ensolfa.cat/">ensolfa.cat</a></footer>
+</body></html>
